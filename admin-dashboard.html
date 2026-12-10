@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - Bank Sampah</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 24px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 24px;
+      }
+      section {
+        margin-bottom: 36px;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 14px;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f4f4f4;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h2>Dashboard Admin</h2>
+        <small id="statusRole">Role aktif: admin</small>
+      </div>
+      <div>
+        <button type="button" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>Data Nasabah</h2>
+      <form id="nasabahForm">
+        <input type="hidden" id="editIndex" />
+        <input
+          type="text"
+          placeholder="Nama lengkap nasabah..."
+          required
+          id="namaNasabah"
+        />
+        <input
+          type="text"
+          placeholder="Alamat / RT-RW..."
+          required
+          id="alamatNasabah"
+        />
+        <input
+          type="text"
+          placeholder="No. HP / WhatsApp..."
+          required
+          id="nomerNasabah"
+        />
+        <button type="submit" id="submitBtn">Tambah</button>
+        <button type="button" style="display: none" id="cancelBtn">
+          Batal
+        </button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Nasabah</th>
+            <th>Alamat</th>
+            <th>No. HP</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="nasabahTableBody"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Jenis Sampah</h2>
+      <form id="sampahForm">
+        <input type="hidden" id="editIndex" />
+        <input
+          type="text"
+          id="jenisSampahInput"
+          placeholder="Masukkan jenis sampah..."
+          required
+        />
+        <input
+          type="number"
+          id="beratSampahInput"
+          placeholder="Berat (kg)"
+          step="0.01"
+          min="0.01"
+          required
+        />
+        <button type="submit" id="submitBtn">Tambah</button>
+        <button type="button" style="display: none" id="cancelBtn">
+          Batal
+        </button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Jenis Sampah</th>
+            <th>Berat Sampah</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="sampahTableBody"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Penarikan Saldo</h2>
+      <form id="penarikanForm">
+        <input type="hidden" id="editPenarikanIndex" />
+        <input
+          type="text"
+          id="namaPenarikInput"
+          placeholder="Nama nasabah"
+          required
+        />
+        <input
+          type="number"
+          id="nominalTarikInput"
+          placeholder="Nominal (Rp)"
+          min="1"
+          required
+        />
+        <button type="submit" id="btnSimpanPenarikan">Tambah</button>
+        <button type="button" id="btnBatalPenarikan" style="display: none">
+          Batal
+        </button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Nasabah</th>
+            <th>Nominal (Rp)</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="penarikanTableBody"></tbody>
+      </table>
+    </section>
+
+    <script>
+      if (localStorage.getItem("bank_sampah_role") !== "admin") {
+        localStorage.setItem("bank_sampah_role", "admin");
+      }
+      document.getElementById("statusRole").textContent =
+        `Role aktif: ${localStorage.getItem("bank_sampah_role")}`;
+
+      function logout() {
+        localStorage.removeItem("bank_sampah_role");
+        window.location.href = "login.html";
+      }
+    </script>
+    <script src="crud.js"></script>
+  </body>
+</html>
