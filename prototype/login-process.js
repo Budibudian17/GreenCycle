@@ -16,10 +16,10 @@ form.addEventListener("submit", function (event) {
 
   if (username === "admin") {
     localStorage.setItem("bank_sampah_role", "admin");
-    window.location.href = "admin-dashboard.html";
+    window.location.href = "dashboard/index.html";
   } else if (username === "user") {
     localStorage.setItem("bank_sampah_role", "user");
-    window.location.href = "user-dashboard.html";
+    window.location.href = "dashboard/index.html";
   } else {
     alert("Username tidak dikenali!");
   }

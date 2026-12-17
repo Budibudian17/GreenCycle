@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import heroTeam from '../assets/photos/hero-teams.webp';
+---
+
+<section class="mx-auto grid max-w-(--container-page) gap-14 px-5 pt-8 pb-16 md:px-10 lg:pt-[3.125rem] xl:grid-cols-[minmax(0,1fr)_35.6875rem] xl:grid-rows-[auto_1fr] xl:gap-6 xl:px-20 xl:pb-16">
+  <div class="flex flex-col items-center text-center xl:items-start xl:text-left" data-reveal>
+    <h1 class="display mb-0 text-[clamp(2.25rem,1.6rem+2.8vw,3.75rem)] leading-[1.08]">
+      Sampahmu dijemput, ditimbang, saldo bertambah
+    </h1>
+    <p class="mt-4 mb-0 max-w-[33rem] text-base leading-[1.8] text-subtle">
+      Ajukan setoran dan hadir saat penimbangan. Admin memverifikasi pengajuan serta menugaskan pengepul; saldo masuk
+      setelah setoran diterima di gudang.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-x-[3.25rem] gap-y-5 xl:justify-start">
+      <a href="#work" class="btn btn-neutral w-[14.5625rem] justify-between px-[1.375rem]">
+        Lihat Cara Kerja <Icon name="arrow-right" size={24} />
+      </a>
+      <a href="#work" class="link-underline text-default">
+        Untuk Pengepul & Admin
+      </a>
+    </div>
+  </div>
+
+  {/* visual: photo, stat, traffic card */}
+  <div
+    class="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,18.875rem)_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[18.875rem_16.125rem_minmax(0,1fr)] lg:grid-rows-[17.1875rem] xl:grid-cols-[18.875rem_minmax(0,1fr)] xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:grid-rows-[17.1875rem_13.5rem] xl:mt-[2.1875rem] xl:-me-4"
+    data-reveal
+  >
+    <div class="relative h-[12.5rem] sm:h-auto">
+      <Image
+        src={heroTeam}
+        alt="Ilustrasi kegiatan pengelolaan sampah"
+        widths={[320, 640]}
+        sizes="19rem"
+        class="size-full rounded-3xl rounded-tl-[100%] object-cover"
+        loading="eager"
+      />
+      <span class="absolute -top-5 right-2 grid size-16 sm:-top-8 sm:right-auto sm:left-[9.625rem] sm:size-[6.75rem] place-items-center rounded-full bg-ink text-primary shadow-float">
+        <Icon name="trending-up" size={48} strokeWidth={2.25} class="size-8 sm:size-12" />
+      </span>
+    </div>
+
+    <div class="flex flex-col rounded-3xl bg-muted px-4 pt-6 pb-5 sm:px-6 sm:pt-10 sm:pb-9">
+      <p class="display mb-0 text-[3.25rem] leading-[0.8] sm:text-[5.5rem] tracking-[-0.06em]">3</p>
+      <p class="mt-4 mb-0 text-sm leading-[1.4] text-subtle sm:mt-8 sm:text-[1.0625rem]">
+        peran dalam pengelolaan bank sampah
+      </p>
+    </div>
+
+    <div class="panel-dark relative flex min-h-[13.5rem] overflow-hidden rounded-3xl bg-[url(/images/bg-1-hijau.webp)] bg-left col-span-2 lg:col-span-1 lg:max-xl:flex-col xl:col-span-2">
+      <div class="relative z-1 self-center py-8 ps-8 pe-4 lg:max-xl:self-start lg:max-xl:pb-0">
+        <p class="mb-3 flex items-center gap-3 text-[0.9375rem] font-medium tracking-[-0.03em]">
+          <span class="h-px w-[3.3125rem] bg-white"></span>Lebih mudah mengelola sampah
+        </p>
+        <h2 class="heading mb-0 max-w-[17rem] text-[2rem] leading-[1.3] font-medium">
+          Sampah terpilah siap dijemput
+        </h2>
+      </div>
+      <img
+        src="/images/greencycle.webp"
+        alt="Ilustrasi penjemputan dan pemilahan sampah GreenTrash"
+        class="ms-auto hidden h-auto w-[45%] max-w-[17rem] self-end object-contain sm:block"
+        loading="lazy"
+      />
+    </div>
+  </div>
+
+  {/* trusted brands: under the visual on smaller screens, bottom-left on desktop */}
+  <div
+    class="flex flex-col items-center gap-x-[3.5rem] gap-y-5 text-center xl:col-start-1 xl:row-start-2 xl:flex-row xl:flex-wrap xl:self-end xl:text-left"
+    data-reveal
+  >
+    <p class="mb-0 text-base xl:w-[11rem] leading-[1.4] font-medium tracking-[-0.02em]">
+      Satu langkah sederhana:
+    </p>
+    <p class="mb-0 text-base leading-[1.6] text-subtle">
+      Ajukan setoran, hadir saat ditimbang, lalu cek saldo setelah transaksi selesai.
+    </p>
+  </div>
+</section>

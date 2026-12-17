@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pengepul - GreenTrash</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div class="sidebar-wrapper">
+    <a href="collector.html" class="sidebar-brand"><img src="assets/images/greenCycleMark.png" alt="" width="36" height="36"><span>GreenTrash</span></a>
+    <div class="flex-grow-1 overflow-y-auto">
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pengepul</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item"><a href="#tasks" class="sidebar-menu-link active"><i class="bi bi-truck"></i><span>Tugas Jemput</span></a></li>
+          <li class="sidebar-menu-item"><a href="collector-profile.html" class="sidebar-menu-link"><i class="bi bi-person"></i><span>Profil Saya</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <a href="../login.html" class="sidebar-menu-link" id="sidebar-logout-link" title="Keluar"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></a>
+  </div>
+
+  <div class="main-wrapper">
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3" id="desktop-sidebar-toggle" aria-label="Perkecil navigasi"><i class="bi bi-chevron-bar-left"></i></button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Buka navigasi"><i class="bi bi-list"></i></button>
+        <h1 class="h5 mb-0">Dashboard Pengepul</h1>
+      </div>
+      <div class="navbar-search-wrapper"><input type="text" class="navbar-search-input" placeholder="Cari tugas penjemputan..." id="main-search"><button class="navbar-search-btn" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen"><i class="bi bi-arrows-fullscreen"></i></button>
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profile-dropdown">
+            <img src="assets/images/avatars.webp" alt="Foto profil pengepul" class="navbar-profile-img">
+            <span class="navbar-profile-name d-none d-md-inline" data-current-user></span>
+            <i class="bi bi-chevron-down navbar-profile-caret"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header" data-current-user></li>
+            <li><a class="dropdown-item" href="collector-profile.html"><i class="bi bi-person"></i> Profil Saya</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#tasks"><i class="bi bi-truck"></i> Tugas jemput</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="../login.html" id="logout-link"><i class="bi bi-box-arrow-right"></i> Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="tasks">
+      <div class="page-header">
+        <div><h2 class="page-title">Tugas Penjemputan</h2><p class="page-subtitle">Tugas yang ditugaskan Admin ke akun ini akan muncul di sini. Pastikan username akun ini didaftarkan Admin.</p></div>
+        <div class="btn-date-picker"><span id="collector-task-count">0</span>&nbsp;tugas aktif</div>
+      </div>
+      <div class="alert alert-info d-none" id="collector-notice" role="status" aria-live="polite"></div>
+      <div class="table-card-custom">
+        <div class="table-header-control"><div><h2 class="card-title">Setoran Terjadwal</h2><p class="page-subtitle mt-1">Masukkan berat aktual dan konfirmasi PIN. Nominal dihitung otomatis berdasarkan harga Admin.</p></div></div>
+        <div class="table-responsive"><table class="table-custom admin-data-table" id="collector-tasks-table">
+          <thead><tr><th>Kode & Nasabah</th><th>Jenis / estimasi</th><th>Alamat & jadwal</th><th>Berat aktual (kg)</th><th>Harga (Rp/kg)</th><th>Nominal otomatis</th><th>PIN nasabah</th><th>Aksi</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </main>
+    <footer class="footer-custom"><div class="footer-left"><span class="footer-logo"><img src="assets/images/greenCycleMark.png" alt="" width="16" height="16"> GreenTrash</span><span class="footer-separator">|</span><span class="footer-copy">&copy; 2026 GreenTrash · Dashboard Pengepul</span></div></footer>
+  </div>
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/popup-modal.js"></script>
+  <script src="assets/js/shared-store.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/collector-workflow.js"></script>
+</body>
+</html>

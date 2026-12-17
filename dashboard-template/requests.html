@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengajuan Setoran - GreenTrash</title>
+  <meta name="description" content="Verifikasi pengajuan setoran sampah nasabah di dashboard GreenTrash.">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+  <div class="sidebar-wrapper" id="sidebar">
+    <a href="index.html" class="sidebar-brand"><img src="assets/images/greenCycleMark.png" alt="" width="36" height="36"><span>GreenTrash</span></a>
+    <div class="flex-grow-1 overflow-y-auto">
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Ringkasan</div>
+        <ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="index.html" class="sidebar-menu-link"><i class="bi bi-grid-fill"></i><span>Dashboard</span></a></li></ul>
+      </div>
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Alur operasional</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item"><a href="requests.html" class="sidebar-menu-link active"><i class="bi bi-inbox"></i><span>Pengajuan Setoran</span></a></li>
+          <li class="sidebar-menu-item"><a href="assignments.html" class="sidebar-menu-link"><i class="bi bi-truck"></i><span>Penugasan Pengepul</span></a></li>
+          <li class="sidebar-menu-item"><a href="collectors.html" class="sidebar-menu-link"><i class="bi bi-people"></i><span>Data Pengepul</span></a></li>
+          <li class="sidebar-menu-item"><a href="prices.html" class="sidebar-menu-link"><i class="bi bi-tags"></i><span>Harga Sampah</span></a></li>
+          <li class="sidebar-menu-item"><a href="warehouse.html" class="sidebar-menu-link"><i class="bi bi-box-seam"></i><span>Konfirmasi Gudang</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pembayaran</div>
+        <ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="withdrawals.html" class="sidebar-menu-link"><i class="bi bi-wallet2"></i><span>Penarikan Saldo</span></a></li></ul>
+      </div>
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Akun</div>
+        <ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="profile.html" class="sidebar-menu-link"><i class="bi bi-person"></i><span>Profil Admin</span></a></li></ul>
+      </div>
+    </div>
+    <a href="../login.html" class="sidebar-menu-link" id="sidebar-logout-link" title="Keluar"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></a>
+  </div>
+
+  <div class="main-wrapper">
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3" id="desktop-sidebar-toggle" aria-label="Perkecil navigasi"><i class="bi bi-chevron-bar-left"></i></button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Buka navigasi"><i class="bi bi-list"></i></button>
+        <div class="dropdown ms-2">
+          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-lg"></i><span>Aksi cepat</span></button>
+          <ul class="dropdown-menu dropdown-menu-quick-action">
+            <li><a class="dropdown-item" href="requests.html"><i class="bi bi-inbox"></i> Tinjau pengajuan</a></li>
+            <li><a class="dropdown-item" href="assignments.html"><i class="bi bi-truck"></i> Tugaskan pengepul</a></li>
+            <li><a class="dropdown-item" href="warehouse.html"><i class="bi bi-box-seam"></i> Konfirmasi gudang</a></li>
+            <li><a class="dropdown-item" href="withdrawals.html"><i class="bi bi-wallet2"></i> Proses penarikan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="navbar-search-wrapper"><input type="text" class="navbar-search-input" placeholder="Cari kode transaksi atau nasabah..." id="main-search"><button class="navbar-search-btn" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen"><i class="bi bi-arrows-fullscreen"></i></button>
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profile-dropdown"><img src="assets/images/avatars.webp" alt="Profile Image" class="navbar-profile-img"><span class="navbar-profile-name d-none d-md-inline">Admin</span><i class="bi bi-chevron-down navbar-profile-caret"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header">Admin GreenTrash</li><li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil Admin</a></li><li><a class="dropdown-item" href="index.html"><i class="bi bi-grid"></i> Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="../login.html" id="logout-link"><i class="bi bi-box-arrow-right"></i> Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <div><h1 class="page-title">Pengajuan Setoran</h1><p class="page-subtitle">Verifikasi kelayakan sampah, alamat, dan jadwal sebelum penugasan.</p></div>
+        <div class="btn-date-picker" aria-label="Jumlah pengajuan"><span data-admin-count="pending">0</span>&nbsp;pengajuan menunggu</div>
+      </div>
+      <div class="alert alert-info d-none" id="admin-demo-notice" role="status">Perubahan akan disimpan di localStorage browser ini.</div>
+      <div class="table-card-custom">
+        <div class="table-header-control">
+          <div><h5 class="mb-1">Antrean verifikasi</h5><p class="text-muted mb-0">Nasabah wajib hadir saat sampah ditimbang.</p></div>
+        </div>
+        <div class="table-responsive">
+          <table class="table-custom admin-data-table" data-admin-table="requests">
+            <thead><tr><th>Kode & Nasabah</th><th>Jenis sampah</th><th>Estimasi</th><th>Jadwal</th><th>Status</th><th>Aksi Admin</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <footer class="footer-custom"><div class="footer-left"><span class="footer-logo"><img src="assets/images/greenCycleMark.png" alt="" width="16" height="16"> GreenTrash</span><span class="footer-separator">|</span><span class="footer-copy">&copy; 2026 GreenTrash · Dashboard Admin</span></div><div class="footer-right"><a href="index.html" class="footer-link">Kembali ke Dashboard</a></div></footer>
+  </div>
+
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/popup-modal.js"></script>
+  <script src="assets/js/shared-store.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/admin-storage.js"></script>
+</body>
+
+</html>
