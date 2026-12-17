@@ -92,8 +92,8 @@ Prototype ini disimpan sebagai referensi. Landing page Vercel dibangun dari fold
 
 Root `vercel.json` sudah dikonfigurasi untuk:
 
-1. Install dependency dengan `pnpm --dir landing-page install --frozen-lockfile`
-2. Build project Astro dengan `pnpm --dir landing-page run build`
+1. Install dependency dengan `npx --yes pnpm@10 --dir landing-page install --frozen-lockfile`
+2. Build project Astro dengan `npx --yes pnpm@10 --dir landing-page run build`
 3. Serve hasil build dari `landing-page/dist/`
 
 Jadi domain Vercel akan menampilkan landing page di path `/`.
