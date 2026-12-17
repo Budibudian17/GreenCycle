@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="prototype/coverreadme.webp" alt="GreenCycle cover" width="100%">
+  <img src="prototype/coverreadme.webp" alt="GreenTrash cover" width="100%">
 </p>
 
 <p align="center">
-  <img src="landing-page/public/images/greenCycleLogo.webp" alt="GreenCycle logo" width="180">
+  <img src="landing-page/public/images/GreenTrashCrop.webp" alt="GreenTrash logo" width="180">
 </p>
 
-<h1 align="center">GreenCycle</h1>
+<h1 align="center">GreenTrash</h1>
 
 <p align="center">
   <strong>Bank sampah digital untuk menghubungkan nasabah, pengepul, dan admin dalam satu alur layanan yang lebih transparan.</strong>
@@ -22,7 +22,7 @@
 
 ## Tentang
 
-GreenCycle adalah workspace UI/UX dan prototipe produk **GreenTrash — Bank Sampah Digital**. Proyek ini merancang pengalaman digital untuk alur setor sampah: nasabah mengajukan penjemputan, pengepul menimbang bersama nasabah, admin memverifikasi setoran di gudang, lalu saldo masuk ke akun pengguna.
+GreenTrash adalah workspace UI/UX dan prototipe bank sampah digital. Proyek ini merancang pengalaman digital untuk alur setor sampah: nasabah mengajukan penjemputan, pengepul menimbang bersama nasabah, admin memverifikasi setoran di gudang, lalu saldo masuk ke akun pengguna.
 
 Repository ini berisi tiga bagian utama:
 
@@ -47,7 +47,7 @@ Repository ini berisi tiga bagian utama:
 ## Struktur proyek
 
 ```text
-GreenCycle/
+GreenTrash/
 ├── landing-page/          # Astro landing page + copy deployable dashboard
 │   ├── public/dashboard/  # Versi dashboard yang ikut ter-deploy
 │   ├── public/images/     # Logo, background, dan aset publik
