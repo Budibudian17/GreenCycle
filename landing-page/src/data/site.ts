@@ -31,64 +31,9 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  {
-    label: 'Layanan',
-    href: '#services',
-    children: [
-      { label: 'Setor sampah', href: '#work', icon: 'route', desc: 'Cek harga, ajukan setoran, dan pilih jadwal' },
-      { label: 'Untuk nasabah', href: '#faq', icon: 'users', desc: 'Ajukan setoran dan hadir saat penimbangan' },
-      {
-        label: 'Untuk pengepul',
-        href: '#services',
-        icon: 'users',
-        desc: 'Jemput, timbang bersama nasabah, lalu setor ke gudang',
-      },
-      { label: 'Untuk admin', href: '#work', icon: 'users', desc: 'Verifikasi pengajuan dan konfirmasi setoran di gudang' },
-      { label: 'Panduan memilah', href: '#blog', icon: 'book-open', desc: 'Mulai dari sampah yang terpilah' },
-    ],
-    promo: { title: 'Sampahmu punya nilai', text: 'Mulai kelola dari rumah dengan GreenTrash', href: '#about' },
-  },
-  {
-    label: 'Tentang',
-    href: '#about',
-    children: [
-      {
-        label: 'Tentang GreenTrash',
-        href: '#about',
-        icon: 'users',
-        desc: 'Bank sampah digital untuk nasabah, pengepul, dan admin',
-      },
-      { label: 'Cara kerja', href: '#work', icon: 'route', desc: 'Dari pengajuan hingga saldo dapat ditarik' },
-      { label: 'Prinsip GreenTrash', href: '#testimonials', icon: 'message-square-quote', desc: 'Pengelolaan sampah yang lebih praktis' },
-    ],
-  },
-  {
-    label: 'Cara Kerja',
-    href: '#work',
-    children: [
-      { label: 'Cek harga & ajukan', href: '#work', icon: 'search', desc: 'Pilih kategori dan isi detail setoran' },
-      {
-        label: 'Timbang & konfirmasi PIN',
-        href: '#work',
-        icon: 'mouse-pointer-click',
-        desc: 'Nasabah hadir dan menyetujui berat aktual',
-      },
-      { label: 'Konfirmasi gudang', href: '#work', icon: 'users', desc: 'Admin mengonfirmasi sebelum saldo masuk' },
-    ],
-    promo: {
-      title: 'Dari setoran ke saldo',
-      text: 'Nasabah, pengepul, dan admin menjalankan satu alur yang transparan',
-      href: '#work',
-    },
-  },
-  {
-    label: 'Panduan',
-    href: '#blog',
-    children: [
-      { label: 'Panduan nasabah', href: '#blog', icon: 'book-open', desc: 'Persiapkan sampah untuk dijemput' },
-      { label: 'Pertanyaan umum', href: '#faq', icon: 'circle-help', desc: 'Kenali layanan GreenTrash' },
-    ],
-  },
+  { label: 'Layanan', href: '#services' },
+  { label: 'Cara Kerja', href: '#work' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Kontak', href: '#contact' },
 ];
 
