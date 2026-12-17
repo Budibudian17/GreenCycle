@@ -2,6 +2,10 @@
   <img src="prototype/coverreadme.webp" alt="GreenCycle cover" width="100%">
 </p>
 
+<p align="center">
+  <img src="landing-page/public/images/greenCycleLogo.webp" alt="GreenCycle logo" width="180">
+</p>
+
 <h1 align="center">GreenCycle</h1>
 
 <p align="center">
