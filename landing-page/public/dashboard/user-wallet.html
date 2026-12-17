@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dompet Saya - GreenTrash</title>
+  <meta name="description" content="Lihat saldo dan ajukan penarikan dana GreenTrash.">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div class="sidebar-wrapper">
+    <a href="user.html" class="sidebar-brand"><img src="assets/images/greenCycleMark.png" alt="" width="36" height="36"><span>GreenTrash</span></a>
+    <div class="flex-grow-1 overflow-y-auto">
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Menu Nasabah</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item"><a href="user.html" class="sidebar-menu-link"><i class="bi bi-grid"></i><span>Dashboard</span></a></li>
+          <li class="sidebar-menu-item"><a href="user-deposits.html" class="sidebar-menu-link"><i class="bi bi-recycle"></i><span>Ajukan Setoran</span></a></li>
+          <li class="sidebar-menu-item"><a href="user-history.html" class="sidebar-menu-link"><i class="bi bi-clock-history"></i><span>Riwayat Setoran</span></a></li>
+          <li class="sidebar-menu-item"><a href="user-wallet.html" class="sidebar-menu-link active" aria-current="page"><i class="bi bi-wallet2"></i><span>Dompet Saya</span></a></li>
+          <li class="sidebar-menu-item"><a href="user-profile.html" class="sidebar-menu-link"><i class="bi bi-person"></i><span>Profil Saya</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <a href="../login.html" class="sidebar-menu-link" id="sidebar-logout-link" title="Keluar"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></a>
+  </div>
+
+  <div class="main-wrapper">
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3" id="desktop-sidebar-toggle" aria-label="Perkecil navigasi"><i class="bi bi-chevron-bar-left"></i></button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Buka navigasi"><i class="bi bi-list"></i></button>
+        <h1 class="h5 mb-0">Dompet Saya</h1>
+      </div>
+      <div class="navbar-search-wrapper"><input type="text" class="navbar-search-input" placeholder="Cari transaksi saldo..." id="main-search"><button class="navbar-search-btn" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen"><i class="bi bi-arrows-fullscreen"></i></button>
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profile-dropdown"><img src="assets/images/avatars.webp" alt="Foto profil nasabah" class="navbar-profile-img"><span class="navbar-profile-name d-none d-md-inline" data-current-user></span><i class="bi bi-chevron-down navbar-profile-caret"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header" data-current-user></li>
+            <li><a class="dropdown-item" href="user-profile.html"><i class="bi bi-person"></i> Profil Saya</a></li>
+            <li><a class="dropdown-item" href="user-history.html"><i class="bi bi-clock-history"></i> Riwayat Setoran</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="../login.html" id="logout-link"><i class="bi bi-box-arrow-right"></i> Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header"><div><h2 class="page-title">Dompet Saya</h2><p class="page-subtitle">Saldo dan transaksi yang sudah diselesaikan tercatat di sini.</p></div></div>
+      <div class="alert alert-info d-none" id="user-notice" role="status" aria-live="polite"></div>
+
+      <section class="wallet-hero-card mb-4" aria-labelledby="wallet-title">
+        <div class="wallet-hero-content">
+          <div>
+            <div class="wallet-eyebrow"><i class="bi bi-lock-fill me-1"></i> Saldo dapat digunakan</div>
+            <h2 class="wallet-hero-title" id="wallet-title">Saldo tersedia</h2>
+            <p class="wallet-hero-balance" id="user-balance">Rp 0</p>
+            <p class="wallet-hero-caption mb-0">Saldo bertambah setelah Admin mengonfirmasi setoran di Gudang.</p>
+          </div>
+          <a class="btn-custom btn-wallet-action" href="#ajukan-penarikan"><i class="bi bi-arrow-down-left me-2"></i>Ajukan Penarikan</a>
+        </div>
+        <i class="bi bi-wallet2 wallet-hero-decoration" aria-hidden="true"></i>
+      </section>
+
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6"><article class="card user-summary-card h-100"><span class="user-summary-icon"><i class="bi bi-cash-stack"></i></span><span class="user-summary-label">Total nilai setoran selesai</span><strong class="user-summary-money" data-user-metric="earned">Rp 0</strong><span class="text-muted small">Akumulasi dari setoran yang dikonfirmasi.</span></article></div>
+        <div class="col-12 col-md-6"><article class="card user-summary-card h-100"><span class="user-summary-icon"><i class="bi bi-hourglass-split"></i></span><span class="user-summary-label">Penarikan menunggu</span><strong data-user-metric="pendingWithdrawals">0</strong><span class="text-muted small">Saldo berkurang setelah pembayaran diselesaikan Admin.</span></article></div>
+      </div>
+
+      <div class="row g-4">
+        <section class="col-12 col-xl-5" id="ajukan-penarikan">
+          <div class="card p-4 h-100">
+            <h2 class="card-title">Ajukan Penarikan</h2>
+            <p class="text-muted">Pilih nominal dari saldo yang tersedia. Permintaan akan diproses Admin.</p>
+            <form id="user-withdrawal-form">
+              <div class="row g-3">
+                <div class="col-12"><label class="form-label-custom" for="withdrawal-amount">Nominal (Rp)</label><input class="form-control-custom" id="withdrawal-amount" name="amount" type="number" min="1" step="1" required></div>
+                <div class="col-12"><label class="form-label-custom" for="withdrawal-method">Metode pencairan</label><select class="form-select-custom" id="withdrawal-method" name="method" required><option value="">Pilih metode</option><option value="Transfer bank">Transfer bank</option><option value="E-wallet">E-wallet</option></select></div>
+                <div class="col-12"><label class="form-label-custom" for="withdrawal-destination">Nomor rekening / akun tujuan</label><input class="form-control-custom" id="withdrawal-destination" name="destination" type="text" maxlength="120" required></div>
+                <div class="col-12"><button class="btn-custom btn-custom-primary" type="submit"><i class="bi bi-send me-1"></i>Kirim Permintaan</button></div>
+              </div>
+            </form>
+          </div>
+        </section>
+        <section class="col-12 col-xl-7">
+          <div class="table-card-custom h-100">
+            <div class="table-header-control"><div><h2 class="card-title">Aktivitas Dompet</h2><p class="page-subtitle mt-1">Setoran yang masuk dan penarikan yang sudah dibayarkan.</p></div></div>
+            <div class="table-responsive"><table class="table-custom admin-data-table" id="user-wallet-ledger">
+              <thead><tr><th>Tanggal</th><th>Aktivitas</th><th>Perubahan saldo</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </section>
+        <section class="col-12">
+          <div class="table-card-custom">
+            <div class="table-header-control"><div><h2 class="card-title">Riwayat Penarikan</h2><p class="page-subtitle mt-1">Status pembayaran dan tujuan pencairan.</p></div></div>
+            <div class="table-responsive"><table class="table-custom admin-data-table" id="user-withdrawals-table">
+              <thead><tr><th>Kode</th><th>Nominal</th><th>Metode</th><th>Tujuan</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer-custom"><div class="footer-left"><span class="footer-logo"><img src="assets/images/greenCycleMark.png" alt="" width="16" height="16"> GreenTrash</span><span class="footer-separator">|</span><span class="footer-copy">&copy; 2026 GreenTrash · Dompet Nasabah</span></div></footer>
+  </div>
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/popup-modal.js"></script>
+  <script src="assets/js/custom-select.js"></script>
+  <script src="assets/js/shared-store.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/user-workflow.js"></script>
+</body>
+</html>

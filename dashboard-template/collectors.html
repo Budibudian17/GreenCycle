@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pengepul - GreenTrash</title>
+  <meta name="description" content="Kelola akun pengepul yang dapat menerima penugasan GreenTrash.">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div class="sidebar-wrapper" id="sidebar">
+    <a href="index.html" class="sidebar-brand"><img src="assets/images/greenCycleMark.png" alt="" width="36" height="36"><span>GreenTrash</span></a>
+    <div class="flex-grow-1 overflow-y-auto">
+      <div class="sidebar-menu-section"><div class="sidebar-menu-title">Ringkasan</div><ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="index.html" class="sidebar-menu-link"><i class="bi bi-grid-fill"></i><span>Dashboard</span></a></li></ul></div>
+      <div class="sidebar-menu-section"><div class="sidebar-menu-title">Alur operasional</div><ul class="sidebar-menu-list">
+        <li class="sidebar-menu-item"><a href="requests.html" class="sidebar-menu-link"><i class="bi bi-inbox"></i><span>Pengajuan Setoran</span></a></li>
+        <li class="sidebar-menu-item"><a href="assignments.html" class="sidebar-menu-link"><i class="bi bi-truck"></i><span>Penugasan Pengepul</span></a></li>
+        <li class="sidebar-menu-item"><a href="collectors.html" class="sidebar-menu-link active" aria-current="page"><i class="bi bi-people"></i><span>Data Pengepul</span></a></li>
+        <li class="sidebar-menu-item"><a href="prices.html" class="sidebar-menu-link"><i class="bi bi-tags"></i><span>Harga Sampah</span></a></li>
+        <li class="sidebar-menu-item"><a href="warehouse.html" class="sidebar-menu-link"><i class="bi bi-box-seam"></i><span>Konfirmasi Gudang</span></a></li>
+      </ul></div>
+      <div class="sidebar-menu-section"><div class="sidebar-menu-title">Pembayaran</div><ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="withdrawals.html" class="sidebar-menu-link"><i class="bi bi-wallet2"></i><span>Penarikan Saldo</span></a></li></ul></div>
+      <div class="sidebar-menu-section"><div class="sidebar-menu-title">Akun</div><ul class="sidebar-menu-list"><li class="sidebar-menu-item"><a href="profile.html" class="sidebar-menu-link"><i class="bi bi-person"></i><span>Profil Admin</span></a></li></ul></div>
+    </div>
+    <a href="../login.html" class="sidebar-menu-link" id="sidebar-logout-link" title="Keluar"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></a>
+  </div>
+
+  <div class="main-wrapper">
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3" id="desktop-sidebar-toggle" aria-label="Perkecil navigasi"><i class="bi bi-chevron-bar-left"></i></button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Buka navigasi"><i class="bi bi-list"></i></button>
+        <div class="dropdown ms-2"><button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-lg"></i><span>Aksi cepat</span></button><ul class="dropdown-menu dropdown-menu-quick-action">
+          <li><a class="dropdown-item" href="requests.html"><i class="bi bi-inbox"></i> Tinjau pengajuan</a></li>
+          <li><a class="dropdown-item" href="assignments.html"><i class="bi bi-truck"></i> Tugaskan pengepul</a></li>
+          <li><a class="dropdown-item" href="collectors.html"><i class="bi bi-people"></i> Kelola pengepul</a></li>
+        </ul></div>
+      </div>
+      <div class="navbar-search-wrapper"><input type="text" class="navbar-search-input" placeholder="Cari nama atau username pengepul..." id="main-search"><button class="navbar-search-btn" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen"><i class="bi bi-arrows-fullscreen"></i></button>
+        <div class="dropdown ms-2"><button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="profile-dropdown"><img src="assets/images/avatars.webp" alt="Foto profil Admin" class="navbar-profile-img"><span class="navbar-profile-name d-none d-md-inline">Admin</span><i class="bi bi-chevron-down navbar-profile-caret"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown"><li class="dropdown-header">Admin GreenTrash</li><li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profil Admin</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="../login.html" id="logout-link"><i class="bi bi-box-arrow-right"></i> Keluar</a></li></ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <div><h1 class="page-title">Data Pengepul</h1><p class="page-subtitle">Tambahkan akun pengepul agar Admin bisa memilihnya saat menugaskan setoran.</p></div>
+        <div class="btn-date-picker" aria-label="Jumlah pengepul"><span data-admin-count="collectors">0</span>&nbsp;pengepul</div>
+      </div>
+      <div class="alert alert-info d-none" id="admin-demo-notice" role="status" aria-live="polite"></div>
+      <div class="row g-4">
+        <section class="col-12 col-xl-5">
+          <div class="card p-4 h-100">
+            <h2 class="card-title">Tambah Pengepul</h2>
+            <p class="text-muted">Pengepul masuk menggunakan username yang didaftarkan di sini. Mode lokal tidak menyimpan kata sandi.</p>
+            <form id="admin-collector-form">
+              <div class="mb-3"><label class="form-label-custom" for="collector-name">Nama lengkap</label><input class="form-control-custom" id="collector-name" name="name" type="text" maxlength="100" required></div>
+              <div class="mb-3"><label class="form-label-custom" for="collector-username">Username login</label><input class="form-control-custom" id="collector-username" name="username" type="text" pattern="[A-Za-z0-9._\-]+" maxlength="40" autocomplete="off" required><div class="form-text">Gunakan huruf, angka, titik, garis bawah, atau tanda hubung.</div></div>
+              <div class="mb-4"><label class="form-label-custom" for="collector-phone">Nomor telepon</label><input class="form-control-custom" id="collector-phone" name="phone" type="tel" maxlength="32"></div>
+              <button class="btn-custom btn-custom-primary" type="submit"><i class="bi bi-person-plus me-1"></i>Tambah Pengepul</button>
+            </form>
+          </div>
+        </section>
+        <section class="col-12 col-xl-7">
+          <div class="table-card-custom h-100">
+            <div class="table-header-control"><div><h2 class="card-title">Pengepul Terdaftar</h2><p class="page-subtitle mt-1">Pengepul di sini tersedia pada pilihan penugasan Admin.</p></div></div>
+            <div class="table-responsive"><table class="table-custom admin-data-table" data-admin-table="collectors">
+              <thead><tr><th>Nama</th><th>Username</th><th>Telepon</th><th>Tugas aktif</th><th>Info</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer-custom"><div class="footer-left"><span class="footer-logo"><img src="assets/images/greenCycleMark.png" alt="" width="16" height="16"> GreenTrash</span><span class="footer-separator">|</span><span class="footer-copy">&copy; 2026 GreenTrash · Dashboard Admin</span></div></footer>
+  </div>
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/popup-modal.js"></script>
+  <script src="assets/js/shared-store.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/admin-storage.js"></script>
+</body>
+</html>

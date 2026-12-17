@@ -1,0 +1,226 @@
+---
+type Props = {
+  mode: 'login' | 'register';
+};
+
+const { mode } = Astro.props;
+const isRegister = mode === 'register';
+const title = isRegister ? 'Buat akun GreenTrash' : 'Selamat datang kembali';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content={isRegister ? 'Daftar untuk mulai menggunakan GreenTrash.' : 'Masuk ke akun GreenTrash.'}
+    />
+    <title>{isRegister ? 'Daftar' : 'Login'} – GreenTrash</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/auth-assets/libs/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/auth-assets/libs/bootstrap-icons/bootstrap-icons.css" />
+    <link rel="stylesheet" href="/auth-assets/css/main.css" />
+  </head>
+  <body>
+    <main class="login-wrapper">
+      <div class="login-bg-shape login-bg-shape-1"></div>
+      <div class="login-bg-shape login-bg-shape-2"></div>
+
+      <section class="login-card" aria-labelledby="auth-title">
+        <a href="/" class="login-brand">
+          <img
+            src="/images/greenCycleMark.png"
+            alt=""
+            width="28"
+            height="28"
+            class="login-brand-logo"
+          />
+          <span>GreenTrash</span>
+        </a>
+
+        <h1 class="login-title" id="auth-title">{title}</h1>
+        <p class="login-subtitle">
+          {isRegister
+            ? 'Daftar sebagai nasabah untuk mulai mengajukan setoran.'
+            : 'Masuk untuk melihat pengajuan dan saldo setoranmu.'}
+        </p>
+
+        <form id={isRegister ? 'authForm' : 'loginForm'}>
+          {isRegister && (
+            <div class="login-form-group">
+              <label for="name" class="login-form-label">Nama lengkap</label>
+              <div class="login-input-group">
+                <i class="bi bi-person input-icon" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="login-input"
+                  placeholder="Nama lengkap"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+            </div>
+          )}
+
+          {isRegister ? (
+            <div class="login-form-group">
+              <label for="email" class="login-form-label">Alamat email</label>
+              <div class="login-input-group">
+                <i class="bi bi-envelope input-icon" aria-hidden="true"></i>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="login-input"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+          ) : (
+            <div class="login-form-group">
+              <label for="username" class="login-form-label">Username</label>
+              <div class="login-input-group">
+                <i class="bi bi-person input-icon" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="login-input"
+                  placeholder="Username atau nama (akun pengepul dibuat Admin)"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+            </div>
+          )}
+
+          <div class="login-form-group">
+            <label for="password" class="login-form-label">Kata sandi</label>
+            <div class="login-input-group">
+              <i class="bi bi-shield-lock input-icon" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="login-input login-input-password"
+                placeholder={isRegister ? 'Minimal 8 karakter' : 'Kata sandi'}
+                autocomplete={isRegister ? 'new-password' : 'current-password'}
+                minlength={isRegister ? 8 : undefined}
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                data-toggle-password="password"
+                aria-label="Tampilkan kata sandi"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          {isRegister && (
+            <div class="login-form-group">
+              <label for="confirm-password" class="login-form-label">Ulangi kata sandi</label>
+              <div class="login-input-group">
+                <i class="bi bi-shield-lock input-icon" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="confirm-password"
+                  name="confirm-password"
+                  class="login-input login-input-password"
+                  placeholder="Ulangi kata sandi"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="confirm-password"
+                  aria-label="Tampilkan kata sandi"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!isRegister && (
+            <>
+              <div class="login-options">
+                <label class="custom-control-label" for="rememberMe">
+                  <input type="checkbox" class="custom-checkbox-input" id="rememberMe" name="rememberMe" />
+                  <span>Ingat saya</span>
+                </label>
+                <span class="forgot-password-link">Lupa kata sandi? Hubungi admin</span>
+              </div>
+            </>
+          )}
+
+          <button type="submit" class="btn-login">
+            <span>{isRegister ? 'Daftar sebagai nasabah' : 'Masuk ke akun'}</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+          <p class="alert alert-info d-none mt-3 mb-0" id="authNotice" role="status" aria-live="polite">
+            Pendaftaran belum tersedia: form ini belum menyimpan akun ke server.
+          </p>
+        </form>
+
+        <p class="login-footer-text mt-4">
+          {isRegister ? 'Sudah punya akun?' : 'Belum punya akun?'}
+          {' '}
+          <a href={isRegister ? '/login.html' : '/register.html'}>
+            {isRegister ? 'Login' : 'Daftar sekarang'}
+          </a>
+        </p>
+        <p class="login-footer-text mt-3">
+          <a href="/">Kembali ke halaman utama</a>
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const authForm = document.querySelector<HTMLFormElement>('#authForm');
+      const authNotice = document.querySelector<HTMLElement>('#authNotice');
+
+      document.querySelectorAll<HTMLButtonElement>('[data-toggle-password]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const inputId = button.dataset.togglePassword;
+          const input = inputId ? document.getElementById(inputId) : null;
+          const icon = button.querySelector('i');
+
+          if (!(input instanceof HTMLInputElement) || !icon) return;
+
+          const shouldShow = input.type === 'password';
+          input.type = shouldShow ? 'text' : 'password';
+          icon.classList.toggle('bi-eye', !shouldShow);
+          icon.classList.toggle('bi-eye-slash', shouldShow);
+          button.setAttribute('aria-label', shouldShow ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      });
+
+      authForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const password = document.querySelector<HTMLInputElement>('#password');
+        const confirmPassword = document.querySelector<HTMLInputElement>('#confirm-password');
+
+        if (password && confirmPassword && password.value !== confirmPassword.value) {
+          confirmPassword.setCustomValidity('Kata sandi belum sama.');
+          confirmPassword.reportValidity();
+          confirmPassword.setCustomValidity('');
+          return;
+        }
+
+        authNotice?.classList.remove('d-none');
+      });
+    </script>
+    {!isRegister && <script is:inline src="login-process.js"></script>}
+  </body>
+</html>
